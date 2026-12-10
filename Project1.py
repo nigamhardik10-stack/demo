@@ -1,5 +1,3 @@
-print("Hello World")
-
 import datetime
 import webbrowser
 import json
