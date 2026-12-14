@@ -1,1 +1,98 @@
-hoycktckgc
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+        }
+
+        button {
+            padding: 12px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        li {
+            background: #e2e8f0;
+            padding: 12px;
+            margin: 10px 0;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        li button {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My To-Do List</h1>
+
+    <input type="text" id="task" placeholder="Enter a task">
+
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+
+</div>
+
+<script>
+    function addTask() {
+
+        let task = document.getElementById("task").value;
+
+        if (task.trim() === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        let li = document.createElement("li");
+        let span = document.createElement("span");
+
+        span.textContent = task;
+
+        let button = document.createElement("button");
+        button.textContent = "Delete";
+
+        button.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(span);
+        li.appendChild(button);
+
+        document.getElementById("taskList").appendChild(li);
+
+        document.getElementById("task").value = "";
+    }
+</script>
+
+</body>
+</html>
