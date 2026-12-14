@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e2e8f0;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .calculator {
+            background: white;
+            padding: 25px;
+            width: 300px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h2>Simple Calculator</h2>
+
+    <input type="number" id="num1" placeholder="First Number">
+    <input type="number" id="num2" placeholder="Second Number">
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">×</button>
+    <button onclick="calculate('/')">÷</button>
+
+    <h3 id="result">Result: 0</h3>
+
+</div>
+
+<script>
+    function calculate(operator) {
+
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        let result;
+
+        if (operator === '+')
+            result = a + b;
+
+        else if (operator === '-')
+            result = a - b;
+
+        else if (operator === '*')
+            result = a * b;
+
+        else if (operator === '/') {
+            if (b === 0) {
+                document.getElementById("result").innerHTML =
+                    "Cannot divide by zero!";
+                return;
+            }
+            result = a / b;
+        }
+
+        document.getElementById("result").innerHTML =
+            "Result: " + result;
+    }
+</script>
+
+</body>
+</html>
