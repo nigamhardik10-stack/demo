@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+    <style>
+        body {
+            background: #111827;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 150px;
+        }
+
+        #clock {
+            font-size: 65px;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 35px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Digital Clock</h1>
+    <div id="clock">00:00:00</div>
+    <p>Current Time</p>
+
+    <script>
+        function showTime() {
+            let date = new Date();
+
+            let hours = String(date.getHours()).padStart(2, '0');
+            let minutes = String(date.getMinutes()).padStart(2, '0');
+            let seconds = String(date.getSeconds()).padStart(2, '0');
+
+            document.getElementById("clock").innerHTML =
+                hours + ":" + minutes + ":" + seconds;
+        }
+
+        setInterval(showTime, 1000);
+        showTime();
+    </script>
+
+</body>
+</html>
